@@ -158,4 +158,4 @@ The same security group now restricts SSH to the lab's `203.0.113.10/32` CIDR.
 
 The imported security group shows `ManagedBy = Terraform` and `Environment = dev`.
 
-![EC2 console Tags tab showing ManagedBy Terraform and Environment dev](docs/screenshots/05-aws-console-sg-tags-terraform.png)
+![EC2 console Tags tab showing ManagedBy Terraform and Environment dev](docs/screenshots/05-aws-console-sg-tags-terraform.png?v=2)
