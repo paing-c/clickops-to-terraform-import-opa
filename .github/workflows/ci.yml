@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: hashicorp/setup-terraform@v4
+        with:
+          terraform_version: "~1.6.0"
+          terraform_wrapper: false
+
+      - name: Check Terraform formatting
+        run: terraform fmt -check -recursive
+
+      - name: Initialize and validate Terraform
+        working-directory: terraform
+        run: terraform init -backend=false && terraform validate
+
+      - uses: open-policy-agent/setup-opa@v2
+        with:
+          version: "1"
+
+      - name: Run OPA tests
+        run: opa test policy/ -v
+
+      - name: Lint shell scripts
+        run: shellcheck scripts/*.sh
